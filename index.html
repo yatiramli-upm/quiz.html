@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>${DATA.title}</title>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+    options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'] }
+  };
+</script>
+<style>
+:root{ --bg:#0b1220; --panel:#111a2e; --text:#e5e7eb; --muted:#aab3c5; --primary:#6366f1; --primary2:#22c55e; --border:rgba(255,255,255,0.1); --radius:16px; }
+body{ margin:0; font-family:sans-serif; background:var(--bg); color:var(--text); min-height:100vh; display:flex; justify-content:center; padding:20px; box-sizing:border-box; }
+.card{ background:var(--panel); width:100%; max-width:600px; border-radius:var(--radius); padding:24px; box-shadow:0 10px 30px rgba(0,0,0,0.3); border:1px solid var(--border); }
+h1{ margin:0 0 10px; font-size:22px; } .desc{ color:var(--muted); font-size:13px; margin-bottom:20px; }
+label{ font-size:10px; text-transform:uppercase; font-weight:bold; color:var(--muted); margin-bottom:4px; display:block; }
+input{ width:100%; padding:12px; border-radius:10px; border:1px solid var(--border); background:rgba(0,0,0,0.2); color:var(--text); margin-bottom:15px; box-sizing:border-box; outline:none; }
+.btn{ background:var(--primary); color:#fff; border:none; padding:12px 20px; border-radius:10px; cursor:pointer; font-weight:700; width:100%; transition:0.2s; }
+.btn:hover{ filter:brightness(1.1); }
+.opt{ display:block; padding:14px; border:1px solid var(--border); border-radius:10px; margin-bottom:10px; cursor:pointer; transition:0.2s; }
+.opt:hover{ background:rgba(255,255,255,0.05); } .opt.active{ border-color:var(--primary); background:rgba(99,102,241,0.1); }
+.bar{ height:6px; background:rgba(255,255,255,0.05); border-radius:3px; margin-bottom:20px; overflow:hidden; }
+.fill{ height:100%; background:var(--primary); transition:width 0.3s; }
+table{ width:100%; border-collapse:collapse; margin-top:15px; font-size:12px; }
+th, td{ text-align:left; padding:8px; border-bottom:1px solid var(--border); }
+${dir==='rtl'?'th, td{text-align:right;}':''}
+</style>
+</head>
+<body>
+<div class="card" id="app"></div>
+<script>
+const DATA = {"title":"Interactive Quiz","desc":"","lang":"en","randQ":false,"randA":false,"saveData":false,"classLbl":"Kelas","sheetUrl":"","questions":[{"q":"According to the source material, which industry is the primary generator of the phenolic effluent known as 'black liquor'?","choices":["The pulp and paper industry","The petroleum refining industry","The textile dye industry","The pharmaceutical industry"],"answerIndex":0,"explain":"Consider the industry responsible for processing wood pulp into paper products."},{"q":"What is identified as a significant disadvantage of using conventional physical and chemical methods to treat phenol in wastewater?","choices":["The generation of secondary pollutants","The complete inability to degrade phenol","The lack of any operational costs","The promotion of excessive microbial growth"],"answerIndex":0,"explain":"Think about the unintended environmental consequences or additional 'leftover' problems these methods create."},{"q":"The microbial mixed cultures described in the research perform a 'dual-function.' What are these two functions?","choices":["Phenol degradation and polymer synthesis","Water desalination and heavy metal removal","Oxygen production and carbon sequestration","Plastic recycling and chemical sterilization"],"answerIndex":0,"explain":"Identify the two main steps in the biotechnological approach: cleaning the waste and creating a product."},{"q":"Which class of biodegradable polymers is synthesized by the microbial cultures using phenol as a substrate?","choices":["Polyhydroxyalkanoates ($\\text{PHAs}$)","Polyethylene terephthalate ($\\text{PET}$)","Polylactic acid ($\\text{PLA}$)","Polyvinyl chloride ($\\text{PVC}$)"],"answerIndex":0,"explain":"Look for the acronym representing the bio-based polymers produced during wastewater detoxification."},{"q":"Beyond serving as a carbon source, what unique property do the phenolic compounds extracted from black liquor provide to the final packaging material?","choices":["Antimicrobial properties","Increased transparency","Higher thermal stability","Enhanced water solubility"],"answerIndex":0,"explain":"Consider the characteristic that allows the packaging to inhibit contamination and slow spoilage."},{"q":"How does this 'waste-to-wealth' strategy contribute to food security regarding the supply chain?","choices":["By extending shelf life and reducing food waste","By increasing the total volume of food produced","By eliminating the need for refrigerated transport","By genetically modifying food to be phenol-resistant"],"answerIndex":0,"explain":"Think about the relationship between spoilage prevention and the amount of food that actually reaches consumers."},{"q":"True or False: The proposed research aligns with the principles of a circular bioeconomy by converting industrial waste into high-value functional materials.","choices":["True","False"],"answerIndex":0,"explain":"Decide if turning pollutants into useful products fits the definition of a 'circular' system."},{"q":"Which specific chemical pollutant is the primary target for remediation in this integrated biotechnological approach?","choices":["Phenol ($C_{6}H_{5}OH$)","Ammonia ($NH_{3}$)","Mercury ($Hg$)","Sulfuric acid ($H_{2}SO_{4}$)"],"answerIndex":0,"explain":"Recall the organic compound that gives the effluent its name and serves as the 'raw material' for the microbes."},{"q":"The use of antimicrobial food packaging helps reduce 'foodborne risks.' Which goal of the innovation does this directly support?","choices":["Enhancing food safety","Promoting plastic dependency","Lowering the cost of pulp production","Increasing the usage of synthetic preservatives"],"answerIndex":0,"explain":"Focus on the aspect of the packaging that protects the consumer from illness."},{"q":"In the context of this study, what does the term 'valorisation' most likely mean?","choices":["The process of giving value to waste products","The measurement of the toxicity levels in water","The sterilization of food packaging materials","The chemical breakdown of polymers into monomers"],"answerIndex":0,"explain":"Look at the 'Waste to Wealth' heading to determine the meaning of this term."}]}; 
+const UI = {"name":"Full Name","class":"Kelas","start":"Start Quiz","next":"Next","finish":"Finish","retake":"Retake","rank":"Top 10 Ranking","saving":"Saving data..."};
+let state = { mode:'login', idx:0, ans:[], name:'', class:'', qs:[], loading:false, ranking:[] };
+
+function render(){
+  const app = document.getElementById('app');
+  if(state.mode==='login'){
+    app.innerHTML = '<h1>' + DATA.title + '</h1><p class="desc">' + DATA.desc + '</p>' +
+      '<label>' + UI.name + '</label><input type="text" id="u_name" value="' + state.name + '">' +
+      '<label>' + UI.class + '</label><input type="text" id="u_class" value="' + state.class + '">' +
+      '<button class="btn" onclick="start()">' + UI.start + '</button>';
+  } else if(state.mode==='quiz'){
+    const q = state.qs[state.idx];
+    app.innerHTML = '<div class="bar"><div class="fill" style="width:' + ((state.idx)/state.qs.length)*100 + '%"></div></div>' +
+      '<div style="font-size:11px; color:var(--muted); margin-bottom:10px;">Q ' + (state.idx+1) + ' / ' + state.qs.length + '</div>' +
+      '<h2 style="font-size:17px; margin-bottom:20px;">' + q.q + '</h2>' +
+      q.choices.map((c,i) => '<div class="opt ' + (state.ans[state.idx]===i?'active':'') + '" onclick="setAns(' + i + ')">' + c + '</div>').join('') +
+      '<button class="btn" style="margin-top:10px;" onclick="next()">' + (state.idx===state.qs.length-1?UI.finish:UI.next) + '</button>';
+  } else if(state.mode==='result'){
+    let score = state.ans.reduce((acc, a, i) => acc + (a === state.qs[i].answerIndex ? 1 : 0), 0);
+    let pct = Math.round((score/state.qs.length)*100);
+    let html = '<h1>Result</h1><div style="font-size:48px; font-weight:900; color:var(--primary2);">' + pct + '% (' + score + '/' + state.qs.length + ')</div>';
+    if(DATA.saveData){
+      html += '<div style="margin-top:20px; border-top:1px solid var(--border); padding-top:20px;"><h3>' + UI.rank + '</h3>';
+      if(state.loading) html += '<p>' + UI.saving + '</p>';
+      else if(state.ranking.length > 0) {
+        html += '<table><tr><th>#</th><th>Name</th><th>' + UI.class + '</th><th>%</th></tr>' + 
+          state.ranking.map((r,i) => '<tr><td>' + (i+1) + '</td><td>' + r.name + '</td><td>' + r.class + '</td><td>' + r.percent + '</td></tr>').join('') + '</table>';
+      }
+      html += '</div>';
+    }
+    html += '<button class="btn" style="margin-top:20px;" onclick="location.reload()">' + UI.retake + '</button>';
+    app.innerHTML = html;
+  }
+  if (window.MathJax && window.MathJax.typeset) window.MathJax.typeset();
+}
+function start(){
+  state.name = document.getElementById('u_name').value.trim(); 
+  state.class = document.getElementById('u_class').value.trim();
+  if(!state.name || !state.class) return alert('Sila isi maklumat!');
+  state.qs = JSON.parse(JSON.stringify(DATA.questions));
+  if(DATA.randQ) state.qs.sort(() => Math.random()-0.5);
+  if(DATA.randA) state.qs.forEach(q => {
+    let orig = q.choices[q.answerIndex];
+    q.choices.sort(() => Math.random()-0.5);
+    q.answerIndex = q.choices.indexOf(orig);
+  });
+  state.ans = new Array(state.qs.length).fill(null);
+  state.mode = 'quiz'; render();
+}
+function setAns(i){ state.ans[state.idx] = i; render(); }
+function next(){
+  if(state.ans[state.idx]===null) return alert('Sila pilih jawapan!');
+  if(state.idx < state.qs.length - 1){ state.idx++; render(); }
+  else { finish(); }
+}
+async function finish(){
+  state.mode = 'result'; render();
+  if(DATA.saveData && DATA.sheetUrl){
+    state.loading = true; render();
+    let score = state.ans.reduce((acc, a, i) => acc + (a === state.qs[i].answerIndex ? 1 : 0), 0);
+    let pct = Math.round((score/state.qs.length)*100);
+    try {
+      await fetch(DATA.sheetUrl, { method:'POST', body: JSON.stringify({name:state.name, class:state.class, score:score, percent:pct}), mode:'no-cors' });
+      setTimeout(async () => {
+        try { const res = await fetch(DATA.sheetUrl); state.ranking = await res.json(); render(); } catch(e){}
+        state.loading = false; render();
+      }, 1500);
+    } catch(e){ state.loading = false; render(); }
+  }
+}
+render();
+</script>
+</body></html>
